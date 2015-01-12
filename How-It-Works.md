@@ -20,7 +20,7 @@ Topologies in Storm define the processing logic and the link between nodes which
 ## System Architecture
 The image below outlines the general layout of the StreamFlow server and its dependencies.
 
-[[https://raw.githubusercontent.com/wiki/lmco/streamflow/system-architecture.png]]
+[[https://raw.githubusercontent.com/wiki/lmco/streamflow/streamflow-architecture.png]]
 
 The following sections will provide an introduction for each of the major components of the system architecture.
 
