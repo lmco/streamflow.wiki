@@ -16,6 +16,7 @@
   * [Important Terminology](How-It-Works#important-terminology)
   * [System Architecture](How-It-Works#system-architecture)
   * [Key Technologies](How-It-Works#key-technologies)
+  * [Topology JAR Assembly](How-It-Works#topology-jar-assembly)
 * [How To Use](How-To-Use)
   * [Dashboard]()
   * [Topologies]()
