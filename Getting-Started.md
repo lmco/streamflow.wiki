@@ -58,7 +58,7 @@ If you have not done so already, please download a pre-built StreamFlow distribu
     cd /opt
     tar -xvzf streamflow-{VERSION}.tar.gz
 
-> (Optional) If your system supports chkconfig also execute the following steps to start StreamFlow automatically on system reboot:
+> **Optional:** If your system supports chkconfig also execute the following steps to start StreamFlow automatically on system reboot:
 
     ln -s /opt/streamflow-{VERSION}/bin/init.d/streamflow /etc/init.d/streamflow
     chkconfig --add streamflow
@@ -110,9 +110,10 @@ StreamFlow comes packaged with Bash scripts (`streamflow.sh`) for *nix systems a
 
     Ctrl-C
 
-When started, the StreamFlow server bootstraps its configuration using the `streamflow.yml` YAML file located at `${STREAMFLOW_HOME}/conf/streamflow.yml` to configure the application.  This file contains information such as `server.port` which defines which port the StreamFlow HTTP server is bound to.  For detailed information on configuration StreamFlow, please check the [Configuration](Configuration) section.
+When started, the StreamFlow server bootstraps its configuration using the `streamflow.yml` YAML file located at `${STREAMFLOW_HOME}/conf/streamflow.yml`.  This configuration file contains information such as `server.port` which defines which port the StreamFlow HTTP server is bound to.  For detailed information on configuring StreamFlow, please check the [Configuration](Configuration) section.
 
-> **Warning:** If you experience any binding errors on startup, change the `server.port` property in the `streamflow.yml` file to use an alternative free port.
+> **Warning:** If you experience binding errors on startup, change the `server.port` property in the `streamflow.yml` file to use an alternative available port.
+
 
 ## Upgrades
 
