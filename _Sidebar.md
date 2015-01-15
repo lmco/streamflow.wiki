@@ -1,6 +1,7 @@
 * [Home](Home)
 * [Getting Started](Getting-Started)
   * [System Requirements](Getting-Started#system-requirements)
+  * [Downloads](Getting-Started#downloads)
   * [Building the Project](Getting-Started#building-the-project)
   * [Installation](Getting-Started#installation)
   * [Startup](Getting-Started#startup)
