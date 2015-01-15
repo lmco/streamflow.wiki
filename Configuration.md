@@ -7,7 +7,7 @@ StreamFlow uses sensible configuration defaults to allow you to run the server w
 Configuration settings for StreamFlow are made through a
 [YAML](http://www.yaml.org/spec/1.2/spec.html) configuration file located at `${STREAMFLOW_HOME}/conf/streamflow.yml`.
 
-The sample `streamflow.yml` configuration below outlines the default configuration for StreamFlow.  For detailed information on each setting please consult the associated section.
+The sample `streamflow.yml` configuration below outlines the default configuration for StreamFlow.
 
     # Server Configuration
     server:
@@ -61,7 +61,7 @@ The `server` configuration section is used to configure HTTP server settings.
 
 ## Proxy Configuration
 
-The `proxy` configuration section is used to configure HTTP proxy settings if required in your environment.  The HTTP proxy settings are made available to Spouts and Bolts via injection if needed.
+The `proxy` configuration section is used to configure HTTP proxy settings if required in your environment.  The HTTP proxy settings are made available to Spouts and Bolts via injection.
 
 #### `proxy.host`
 - **Description:** (Optional) HTTP proxy host for your environment 
@@ -76,7 +76,7 @@ The `proxy` configuration section is used to configure HTTP proxy settings if re
 
 The `auth` configuration is used to configure HTTP authentication/authorization via [Apache Shiro](http://shiro.apache.org/).  Enabling this setting will protect all web resources  with a username and password.  If you would like to customize the Shiro authentication mechanism please consult the ["Building a Custom Realm"](Authentication#building-a-custom-realm) section.
 
-> **Warning:** Before enabling authentication, start up StreamFlow and browse to the StreamFlow UI accounts page `http://{STREAMFLOW_SERVER}:{STREAMFLOW_PORT}/#/users` to create some users while authentication is disabled.
+> **Warning:** Before enabling authentication, start up StreamFlow and browse to the StreamFlow UI accounts page located at `http://{STREAMFLOW_SERVER}:{STREAMFLOW_PORT}/#/users` to create a user while authentication is disabled.
 
 #### `auth.enabled`
 - **Description:** "true" if authentication is enabled, "false" otherwise. 
@@ -93,9 +93,9 @@ The `auth` configuration is used to configure HTTP authentication/authorization 
 
 ## Datastore Configuration
 
-The `datastore` configuration is used to configure the active [Datastore](Datastores) implementation.  Datastores control how entities such as Topologies, Frameworks, and Users are persisted for StreamFlow.  StreamFlow comes built in with a [JDBC Datastore](Datastores#jdbc-datastore) and [MongoDB Datastore](Datastores#mongodb-datastore) implementation.  Although the JDBC datastore is recommended for simple installations, please choose whichever Datastore implementation best fits your needs.  For detailed information on Datastores and the implementations please see [Datastores](Datastores).
+The `datastore` configuration is used to configure the active [Datastore](Datastores) implementation.  Datastores control how entities such as Topologies, Frameworks, and Users are persisted for StreamFlow.  StreamFlow comes built in with a [JDBC Datastore](Datastores#jdbc-datastore) and [MongoDB Datastore](Datastores#mongodb-datastore) implementation.  Although the JDBC datastore is recommended for simple installations, please choose whichever Datastore implementation best suits your needs and environment.  For detailed information on Datastores and the various implementations please see [Datastores](Datastores).
 
-> **Note:** Each Datastore implementation allows for custom properties which affect its behavior.  Consult the documentation for each Datastore to see which additional properties are available.
+> **Note:** Each Datastore implementation allows for custom properties which affect its behavior.  Consult the documentation for each Datastore type to see which additional properties are available.
 
 #### `datastore.moduleClass`
 - **Description:** The fully qualified class name of the Guice module supporting the Datastore implementation. Each datastore implementation must implement an AbstractModule capable of loading any datastore dependencies.
