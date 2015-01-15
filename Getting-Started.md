@@ -3,7 +3,7 @@ This section covers the process to build a new StreamFlow distribution from sour
 
 ## System Requirements
 
-StreamFlow was designed to use minimal server resources and should run easily on any server purchased within the last few years.  As StreamFlow it built entirely in Java, it should run on any server capable of running Java.
+StreamFlow is designed to use minimal server resources and should run easily on any server purchased within the last few years.  As StreamFlow it built entirely in Java, it should run on any server capable of running Java including your local workstation.
 
 Although not hard requirements, the recommended minimum settings for a StreamFlow installation are as follows:
 
@@ -18,6 +18,12 @@ StreamFlow is built entirely in Java and is the only required dependency for a s
 
 A specific version of Java can be specified by setting the `JAVA_HOME` environment variable on your server.
 
+
+## Downloads
+
+Each StreamFlow release contains a precompiled distribution that is ready for deployment to your server.  StreamFlow utilizes [GitHub Releases]() to publicize and organize releases.  Simply browse to the *Releases* section of the StreamFlow project located at [https://github.com/lmco/streamflow/releases](https://github.com/lmco/streamflow/releases).  For each official release you should see a tarball and zip distribution available for download.
+
+StreamFlow 0.9.1 (Latest): **[ZIP](https://github.com/lmco/streamflow/releases/download/0.9.1/streamflow-0.9.1.zip)** | **[TAR.GZ](https://github.com/lmco/streamflow/releases/download/0.9.1/streamflow-0.9.1.tar.gz)**
 
 ## Building the Project
 
