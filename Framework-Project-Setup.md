@@ -41,11 +41,13 @@ Open up a new command line prompt and execute the following command.
 
 > **Note:** Replace `{project-package}` with the groupId you would like to use for the new project.  Maven will also use this to generate the default package structure for your project.  Replace `{project-name}` with the artifactId you would would like to use for your project.  Finally, replace `{project-version}` with the version you would like to use for your project.
 
-    mvn archetype:generate -DgroupId={project-package} \
-       -DartifactId={project-name} \
-       -Dversion={project-version} \
-       -DarchetypeArtifactId=maven-archetype-quickstart \
-       -DinteractiveMode=false
+```Shell
+mvn archetype:generate -DgroupId={project-package} \
+   -DartifactId={project-name} \
+   -Dversion={project-version} \
+   -DarchetypeArtifactId=maven-archetype-quickstart \
+   -DinteractiveMode=false
+```
 
 If successful, you will find the your new Maven project folder in your current directory using the `{project-name}` you provided in the command.  While the Maven archetype does a good job of creating the base project structure, there are a few changes we will need to make to ensure the project is a valid StreamFlow framework.
 
@@ -57,71 +59,73 @@ Open the `pom.xml` file in your text editor so it looks similar to the following
 
 > **Note:** Make sure to leave your `groupId`, `artifactId`, `version`, and `name` as is to fit your project.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <project xmlns="http://maven.apache.org/POM/4.0.0" 
-             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-             xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-        <modelVersion>4.0.0</modelVersion>
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
-        <groupId>streamflow.sample</groupId>
-        <artifactId>sample-framework</artifactId>
-        <version>1.0.0</version>
-        <name>Sample StreamFlow Framework</name>
-        <packaging>jar</packaging>
+    <groupId>streamflow.sample</groupId>
+    <artifactId>sample-framework</artifactId>
+    <version>1.0.0</version>
+    <name>Sample StreamFlow Framework</name>
+    <packaging>jar</packaging>
 
-        <!-- =========================================================== -->
-        <!-- Builds all plugin dependency libraries into a single jar    -->
-        <!-- =========================================================== -->
-        <build>
-            <plugins>
-                <!-- Maven Shade Plugin (Includes all dependencies) -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-shade-plugin</artifactId>
-                    <version>2.3</version>
-                    <executions>
-                        <execution>
-                            <phase>package</phase>
-                            <goals>
-                                <goal>shade</goal>
-                            </goals>
-                            <configuration>
-                                <createDependencyReducedPom>false</createDependencyReducedPom>
-                                <filters>
-                                    <filter>
-                                        <artifact>*:*</artifact>
-                                        <excludes>
-                                            <exclude>META-INF/*.SF</exclude>
-                                            <exclude>META-INF/*.DSA</exclude>
-                                            <exclude>META-INF/*.RSA</exclude>
-                                        </excludes>
-                                    </filter>
-                                </filters>
-                            </configuration>
-                        </execution>
-                    </executions>
-                </plugin>
-            </plugins>
-        </build>
+    <!-- =========================================================== -->
+    <!-- Builds all plugin dependency libraries into a single jar    -->
+    <!-- =========================================================== -->
+    <build>
+        <plugins>
+            <!-- Maven Shade Plugin (Includes all dependencies) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>2.3</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
-        <dependencies>
-            <!-- Storm Core Library (Provided) -->
-            <dependency>
-                <groupId>org.apache.storm</groupId>
-                <artifactId>storm-core</artifactId>
-                <scope>provided</scope>
-            </dependency>
+    <dependencies>
+        <!-- Storm Core Library (Provided) -->
+        <dependency>
+            <groupId>org.apache.storm</groupId>
+            <artifactId>storm-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
 
-            <!-- Google Guice Dependency Injection (Provided) -->
-            <dependency>
-                <groupId>com.google.inject</groupId>
-                <artifactId>guice</artifactId>
-                <scope>provided</scope>
-            </dependency>
-            
-            <!-- ADD ANY REQUIRED DEPENDENCIES HERE -->
-        </dependencies>
-    </project>
+        <!-- Google Guice Dependency Injection (Provided) -->
+        <dependency>
+            <groupId>com.google.inject</groupId>
+            <artifactId>guice</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ADD ANY REQUIRED DEPENDENCIES HERE -->
+    </dependencies>
+</project>
+```
 
 When implementing your Spouts and Bolts, don't forget to add any required dependencies to this `pom.xml` and use the default `compile` scope for those dependencies.
 
@@ -130,7 +134,9 @@ When implementing your Spouts and Bolts, don't forget to add any required depend
 
 Now that you have modified the project configuration, you can rebuild the project at any time by executing the following command from within the root folder of your framework project:
 
-    mvn clean install
+```Shell
+mvn clean install
+```
 
 Once the command completes you can find your StreamFlow Framework JAR in the `target` directory of your project.  
 
