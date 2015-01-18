@@ -29,17 +29,23 @@ StreamFlow 0.9.1 (Latest): **[ZIP](https://github.com/lmco/streamflow/releases/d
 
 If you wish to manually build StreamFlow from source, download or clone a copy of our git repo.
 
-    git clone https://github.com/lmco/streamflow.git
+```Shell
+git clone https://github.com/lmco/streamflow.git
+```
 
 StreamFlow is built using [Maven 3](http://maven.apache.org/) and is required when building the distribution from source.  Please ensure that Maven is properly installed and configured before attempting to build StreamFlow.  To build StreamFlow please execute one of the following commands:
 
-**Build distribution with unit AND integration tests:**
+**Build distribution with unit AND integration tests:
 
-    mvn clean install
+```Shell
+mvn clean install
+````
 
 **Build distribution with unit tests only:**
 
-    mvn clean package
+```Shell
+mvn clean package
+```
 
 When the source has finished compiling, the StreamFlow *.tar.gz and *.zip distributions can be found at `streamflow-dist/target/streamflow-{VERSION}.tar.gz` and `streamflow-dist/target/streamflow-{VERSION}.zip` respectively.  These compiled archives can be used to install or upgrade StreamFlow.
 
@@ -54,20 +60,26 @@ If you have not done so already, please download a pre-built StreamFlow distribu
 
 #### For *nix Systems
 
-    cp streamflow-{VERSION}.tar.gz /opt
-    cd /opt
-    tar -xvzf streamflow-{VERSION}.tar.gz
+```Shell
+cp streamflow-{VERSION}.tar.gz /opt
+cd /opt
+tar -xvzf streamflow-{VERSION}.tar.gz
+```
 
 > **Optional:** If your system supports chkconfig also execute the following steps to start StreamFlow automatically on system reboot:
 
-    ln -s /opt/streamflow-{VERSION}/bin/init.d/streamflow /etc/init.d/streamflow
-    chkconfig --add streamflow
+```Shell
+ln -s /opt/streamflow-{VERSION}/bin/init.d/streamflow /etc/init.d/streamflow
+chkconfig --add streamflow
+```
 
 #### For Windows Systems
 
-    copy streamflow-{VERSION}.zip /opt
-    cd /opt
-    // Unzip using Windows explorer or using your installed compression library
+```Shell
+copy streamflow-{VERSION}.zip /opt
+cd /opt
+// Unzip using Windows explorer or using your installed compression library
+```
 
 Thats it!  You are now ready to startup StreamFlow and get started building your first topology.
 
@@ -82,33 +94,45 @@ StreamFlow comes packaged with Bash scripts (`streamflow.sh`) for *nix systems a
 
 **To start the server:**
 
-    cd /opt/streamflow-0.8.0
-    ./bin/streamflow.sh 
+```Shell
+cd /opt/streamflow-0.8.0
+./bin/streamflow.sh 
+```
 
 **To stop the server:**
 
-    Ctrl-C
+```
+Ctrl-C
+```
 
 #### For Linux Systems (using chkconfig)
 
 **To start the server:**
 
-    service streamflow start
+```Shell
+service streamflow start
+```
 
 **To stop the server:**
 
-    service streamflow stop
+```Shell
+service streamflow stop
+```
 
 #### For Windows Systems 
 
 **To start the server:**
 
-    cd /opt/streamflow-0.8.0
-    ./bin/streamflow.bat
+```Shell
+cd /opt/streamflow-0.8.0
+./bin/streamflow.bat
+```
 
 **To stop the server:**
 
-    Ctrl-C
+```Shell
+Ctrl-C
+```
 
 When started, the StreamFlow server bootstraps its configuration using the `streamflow.yml` YAML file located at `${STREAMFLOW_HOME}/conf/streamflow.yml`.  This configuration file contains information such as `server.port` which defines which port the StreamFlow HTTP server is bound to.  For detailed information on configuring StreamFlow, please check the [Configuration](Configuration) section.
 
