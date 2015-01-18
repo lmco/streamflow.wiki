@@ -9,46 +9,46 @@ Configuration settings for StreamFlow are made through a
 
 The sample `streamflow.yml` configuration below outlines the default configuration for StreamFlow.
 
-    # Server Configuration
-    server:
-        port: 8080
+```YAML
+server:
+    port: 8080
 
-    # HTTP Proxy Configuration
-    #proxy:
-    #    host: 127.0.0.1
-    #    port: 80
+# HTTP Proxy Configuration
+#proxy:
+#    host: 127.0.0.1
+#    port: 80
 
-    # Authentication Configuration
-    auth:
-        enabled: false
-        realmClass: streamflow.server.security.DatastoreRealm
-        moduleClass: streamflow.server.security.DatastoreRealmModule
-		
-    # Datastore configuration
-    datastore:
-        moduleClass: streamflow.datastore.jdbc.config.JDBCDatastoreModule
+# Authentication Configuration
+auth:
+    enabled: false
+    realmClass: streamflow.server.security.DatastoreRealm
+    moduleClass: streamflow.server.security.DatastoreRealmModule
 
-        # JDBC Datastore specific properties
-        url: jdbc:h2:${STREAMFLOW_HOME}/data/h2/streamflow
-        driver: org.h2.Driver
-        user: streamflow
-        password: streamflow
+# Datastore configuration
+datastore:
+    moduleClass: streamflow.datastore.jdbc.config.JDBCDatastoreModule
 
-    # Logging Configuration
-    logger:
-        level: INFO
-        baseDir: /var/log/storm
-        formatPattern: "%d{ISO8601,GMT} %p %X{topology} %X{component} %c - %m%n"
+    # JDBC Datastore specific properties
+    url: jdbc:h2:${STREAMFLOW_HOME}/data/h2/streamflow
+    driver: org.h2.Driver
+    user: streamflow
+    password: streamflow
 
-    # Cluster Configuration
-    clusters:
-      - id: develop
-        displayName: Develop Cluster
-        nimbusHost: localhost 
-        nimbusPort: 6627 
-        logServerHost: localhost
-        logServerPort: 9200
-   
+# Logging Configuration
+logger:
+    level: INFO
+    baseDir: /var/log/storm
+    formatPattern: "%d{ISO8601,GMT} %p %X{topology} %X{component} %c - %m%n"
+
+# Cluster Configuration
+clusters:
+  - id: develop
+    displayName: Develop Cluster
+    nimbusHost: localhost 
+    nimbusPort: 6627 
+    logServerHost: localhost
+    logServerPort: 9200
+```
 
 ## Server Configuration
 
