@@ -162,19 +162,19 @@ version: 1.0.0-SNAPSHOT
 description: Spouts and Bolts implemented for demonstration purposes
 ```
 
-#### `name`
+##### `name`
 - **Description:** The name is the globally unique identifier for the framework.  You must ensure that no other frameworks use the same name, otherwise you the two frameworks will collide during framework upload.  To help protect against this, it is common to prefix your framework name with namespace style information (e.g. `streamflow.core.sample.framework`)
 - **Default:** *None*
 
-#### `label`
-- **Description:** The label is the user friendly name that user's will see in the UI to identify your framework.
+##### `label`
+- **Description:** The label is the user friendly name that users will see in the UI to identify your framework.
 - **Default:** *None*
 
-#### `version`
+##### `version`
 - **Description:** The version helps identify the version number of your framework to users.  Although you are free to enter any value for this field, we recommend incrementing your version using Semantic Versioning.
 - **Default:** *None*
 
-#### `description`
+##### `description`
 - **Description:** Helps users understand the purpose of your framework
 - **Default:** *None*
 
@@ -185,11 +185,68 @@ The `components` section of the configuration is used to register Storm Spouts a
 Let's look at a snippet of the components section from the above example and walk through each property in detail.
 
 ```
-
+"components": [
+    {
+        "name": "sample-bolt",
+        "label": "Sample Bolt",
+        "type": "storm-bolt",
+        "description": "Sample bolt used for demonstration purposes",
+        "mainClass": "streamflow.bolt.SampleBolt",
+        "properties": [],
+        "inputs": [
+            {
+                "key": "default",
+                "description": "Takes any tuple as input"
+            }
+        ],
+        "outputs": [
+            {
+                "key": "default",
+                "description": "Same as input"
+            }
+        ]
+    }
+]
 ```
 
-## Property Configuration
+##### `components.name`
+- **Description:** The name is used to uniquely identify the component within the framework.  The name does not have to be globally unique across different frameworks, just unique within it's own framework.
+- **Default:** *None*
+
+##### `components.label` 
+- **Description:** The label is the user friendly name that users will see in the UI to identify your component.
+- **Default:** *None*
+
+##### `components.type` 
+- **Description:** The type indicates the classification of the component that is being implemented.  It is used to help StreamFlow properly organize your components by type during the topology creation process.  Currently, the only valid type values are as follows:
+* storm-spout
+* storm-bolt
+
+- **Default:** *None*
+
+##### `components.description`
+- **Description:** 
+- **Default:** *None*
+
+##### `components.mainClass`
+- **Description:** 
+- **Default:** *None*
+
+##### `components.properties`
+- **Description:** 
+- **Default:** *None*
+
+##### `components.inputs`
+- **Description:** 
+- **Default:** *None*
+
+##### `components.outputs`
+- **Description:** 
+- **Default:** *None*
+
 
 ## Resource Configuration
+
+## Property Configuration
 
 ## Serialization Configuration
