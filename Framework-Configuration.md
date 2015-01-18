@@ -306,8 +306,8 @@ Let's look at a snippet of the `serializations` section from the above example a
 serializations:
   - typeClass: streamflow.serializer.SampleType
     serializerClass: streamflow.serializer.SampleTypeSerializer
-  - typeClass: streamflow.serializer.AnotherSampleType
 
+  - typeClass: streamflow.serializer.AnotherSampleType
 ```
 
 #### `serializations.typeClass`
@@ -320,3 +320,8 @@ serializations:
 
 
 ## Property Configuration
+Properties are an important part of the framework configuration as it provides a mechanism for Components and Resources to accept dynamic configuration in the StreamFlow topology builder.  Properties are defined using a specific configuration format which is used to dynamically generate HTML form elements in the topology builder.  Most HTML5 input element types are supported with some additional options included to provide validation of input types.  Any properties which are registered in the configuration will be injected into the Spout or Bolt implementation using a javax.inject.Named annotation.  Instance variables are initialized with the actual values of the properties at runtime by using a setter based injection combined with the @Named annotation.  
+
+This section will cover the general property configuration format and provide implementation details for each of the property types.
+
+
