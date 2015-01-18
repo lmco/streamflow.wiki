@@ -263,7 +263,7 @@ components:
 
 
 ## Resource Configuration
-The `resources` section is used to register new Resources with StreamFlow.  Resources are used to register frequently used logic such as establishing a database connection.    StreamFlow Resources are implemented as Guice modules which can accept user configurable properties similar StreamFlow Components.  Due to the reuse of the property feature, you will find many similarities between the Resource and Component configuration formats.
+The `resources` section is used to register new Resources with StreamFlow.  Resources are used to register frequently used logic such as establishing a database connection.  StreamFlow Resources are implemented as Guice modules which can accept user configurable properties similar StreamFlow Components.  Due to the reuse of the property feature, you will find many similarities between the Resource and Component configuration formats.
 
 Let's look at a snippet of the `resources` section from the above example and walk through each property in detail.
 
@@ -322,6 +322,29 @@ serializations:
 ## Property Configuration
 Properties are an important part of the framework configuration as it provides a mechanism for Components and Resources to accept dynamic configuration in the StreamFlow topology builder.  Properties are defined using a specific configuration format which is used to dynamically generate HTML form elements in the topology builder.  Most HTML5 input element types are supported with some additional options included to provide validation of input types.  Any properties which are registered in the configuration will be injected into the Spout or Bolt implementation using a javax.inject.Named annotation.  Instance variables are initialized with the actual values of the properties at runtime by using a setter based injection combined with the @Named annotation.  
 
-This section will cover the general property configuration format and provide implementation details for each of the property types.
+Let's look at a snippet of the properties section and walk through each option in detail.
 
 
+
+## Property Types
+As seen in the previous Property Configuration section, properties can specify a data type and some additional options.  This section will cover all of the property types that StreamFlow supports and provide example configurations for each property type.  
+
+Let's start with a table outlining each of the property types and we will follow that with a sample YAML configuration for each type.
+
+| Type | HTML Form Element | Description | Options |
+| ---- | ----------------- | ----------- | ------- |
+| **Default** | text box | Standard input text box with no format limitations | *None* |
+| **string** | text box | Standard input text box with no format limitations | *None* |
+| **email** or **e-mail** | HTML5 text box w/ email validation | Input text box that validates user input | *None* |
+| **url** | HTML5 text box w/ URL validation | Input text box that validates user input | *None* |
+| **password** | password text box | Standard password input text box | *None* |
+| **number** | HTML5 numeric integer spinner | Numeric spinner with customization options | TODO |
+| **float** | HTML5 floating point spinner | Numeric spinner with fractional intervals | TODO |
+| **boolean** | check box | Standard input text box | *None* |
+| **textarea** | text area | Standard multi-line text area input | *None* |
+| **select** | select box | Standard select with custom values | TODO |
+| **file** | custom file uploader | Custom built file upload input with metadata feedback | *None* |
+| **date** | HTML5 date input | HTML5 date input which simplifies date entry | TODO |
+| **time** | HTML5 time input | HTML5 time input which simplifies time entry | TODO |
+| **serialization** | select box | Select box populated with list of registered serializations | TODO |
+| **resource** | select box | Select box populated with resource entries for the specified resource | TODO |
