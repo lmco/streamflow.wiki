@@ -335,7 +335,7 @@ Let's start with a table outlining each of the property types and we will follow
 | ---- | ----------------- | ----------- | ------- |
 | **Default** | text box | Standard input text box with no format limitations | *None* |
 | **string** | text box | Standard input text box with no format limitations | *None* |
-| **email** or **e-mail** | HTML5 text box w/ email validation | Input text box that validates user input | *None* |
+| **e-mail** or **email** | HTML5 text box w/ email validation | Input text box that validates user input | *None* |
 | **url** | HTML5 text box w/ URL validation | Input text box that validates user input | *None* |
 | **password** | password text box | Standard password input text box | *None* |
 | **number** | HTML5 numeric integer spinner | Numeric spinner with customization options | TODO |
@@ -348,3 +348,113 @@ Let's start with a table outlining each of the property types and we will follow
 | **time** | HTML5 time input | HTML5 time input which simplifies time entry | TODO |
 | **serialization** | select box | Select box populated with list of registered serializations | TODO |
 | **resource** | select box | Select box populated with resource entries for the specified resource | TODO |
+
+The following code shows an example configuration for each of the above input types.  Please use this as a reference when specifying the property type.
+
+```
+- name: string-test
+  label: String Test
+  type" : string            
+  description: Creates a simple Input box with no validation
+  defaultValue:
+
+- name: email-test
+  label: E-mail
+  type: email        
+  description: Creates an Input Box that Validates e-mails on HTML5 compatible Browsers
+  defaultValue:
+
+- name: url-test
+  label: URL
+  type: url
+  description: Creates an Input Box that Validates Web Urls on HTML5 compatible Browsers
+  defaultValue:
+
+- name: password-test
+  label: Password
+  type: password          
+  description: Creates an input with the value hidden for passwords.
+  defaultValue:
+
+- name: number-test
+  label: Number
+  type: number         
+  description: Creates a numeric stepper to allow for easier integer entry
+  defaultValue:
+  options:
+      numericStep: 5
+      minNumber: 0
+      maxNumber: 100
+      displayUnits: seconds
+
+- name: float-test
+  label: Float
+  type: float           
+  description: Creates a javascript based Numberic stepper for Floats.
+  defaultValue:
+  options:
+      floatStep: 0.01
+      minNumber: 0
+      maxNumber: 100
+
+- name: boolean-test
+  label: Boolean
+  type: boolean       
+  description: Creates a checkbox for inputting Boolean values
+  defaultValue: true
+
+- name: area-test
+  label: Area 
+  type: text-area
+  description: Creates a html text area for entering large blocks of text
+  defaultValue:
+
+- name: select-test
+  label: Select
+  type : select
+  description: Creates a select input with items specified in the options
+  defaultValue:
+  options:
+      listItems:
+          - one
+          - two
+          - three
+          - four
+
+- name: file-test
+  label: File 
+  type: file
+  description: Creates a custom file upload and file metadata display input
+  defaultValue:
+
+- name: date-test
+  label: Date
+  type: date          
+  description: Creates a Date Picker for entering Month / Day / Year Dates
+  defaultValue:
+  options:
+      dateFormat: mm/dd/yy
+
+- name: time-test
+  label: Time 
+  type: time           
+  description: Creates a Time input for Entering a current time (no date)
+  defaultValue:
+  options:
+      minuteStep: 5
+
+- name: serialization-test
+  label: Serialization
+  type: serialization           
+  description: Creates a select input with the type classes from serializations
+  defaultValue:
+
+- name: resource-test
+  label: Resource 
+  type: resource          
+  description: Creates a select input with resource entries of the specific type
+  defaultValue:
+  options:
+      resourceFramework: resource-framework-name
+      resourceName: resource-name
+```
