@@ -20,7 +20,7 @@ Topologies in Storm define the processing logic and the link between nodes which
 ## System Architecture
 The image below outlines the general layout of the StreamFlow server and its dependencies.
 
-[[https://raw.githubusercontent.com/wiki/lmco/streamflow/streamflow-architecture.png]]
+![StreamFlow Architecture](https://raw.githubusercontent.com/wiki/lmco/streamflow/streamflow-architecture.png)
 
 The following sections will provide an introduction for each of the major components of the system architecture.
 
@@ -69,19 +69,19 @@ StreamFlow utilizes a variety of important open source projects.  Below is a lis
 
 StreamFlow is capable of dynamically building Storm topologies at runtime using a custom topology builder which can assemble a topology without the need for compilation.  This section will walk you through the topology assembly and submission process in detail to give you a better understanding of how topologies are built in StreamFlow.  
 
-### Step 1: Topology Jar Initialized
+### Step 1: Topology JAR Initialization
 The first step in the assembly process requires copying a topology template JAR file to a the temporary folder `${STREAMFLOW_HOME}/temp/topologies` on the local disk.  StreamFlow uses the topology template JAR file as the baseline for each new StreamFlow topology.  The topology template JAR is embedded within the StreamFlow distribution and is made available on the classpath to use for building topologies.  The topology template contains a set of topology creators (Standard Storm and Trident) and a topology submitter which are used to build a valid StormTopology object and handle the submission and termination of the topology.  All StreamFlow specific dependencies for the topology wrapper are built into the template topology keeping everything self-contained.
 
-### Step 2: Framework Dependencies Added
+### Step 2: Inclusion of Framework Dependencies
 StreamFlow is able to dynamically build new topology jars by manually editing the JAR distribution to include any framework dependencies.  Using the topology configuration as a guide, the StreamFlow service makes a list of all frameworks that were used in the topology.  The service then iterates over each framework dependency and copies the raw framework JAR into the topology JAR.  The framework jars are placed in a special path inside the JAR located at `/STREAMFLOW-INF/frameworks/{FRAMEWORK-NAME}.jar`.  At runtime these JARs will be made available to Storm using the StreamFlow dynamic classloader.
 
-### Step 3: File Dependencies Added
+### Step 3: Inclusion of File Dependencies
 StreamFlow includes the ability to upload arbitrary files to be used as inputs to properties in components and resources.  These files must also be added to the topology jar so they will be available in the component inside the Storm cluster at runtime.  Similar to the frameworks, the raw files are added to a special path located at `/STREAMFLOW-INF/files/{FILE-MD5-HASH}` where `{FILE-MD5-HASH}` is the calculated MD5 hash of the file content.  This is used to ensure the same file is added only once and to prevent collisions with files that may have the same name.
 
-### Step 4: Cluster Configuration Added
+### Step 4: Configuration Initialization
 The final stage in preparation of the topology JAR is to add the cluster configuration information located in `streamflow.yml` to the topology jar.  This cluster configuration contains important information such as the logger properties and Storm nimbus location.  Once this configuration has been added to the topology jar, it is ready for submission to the cluster.
 
-### Step 5: Topology JAR Submitted to Cluster
+### Step 5: Topology JAR Submission
 Once the topology jar is built, it is ready to be sent to the cluster.  As StreamFlow is capable of integrating with multiple Storm clusters at the same time, the user must select the Storm cluster to submit the topology to.  StreamFlow checks the cluster configuration to obtain the Nimbus host and Nimbus port which are used to submit the topology to the cluster using the Thrift API.  Storm handles the upload of the topology jar to the cluster and the eventual start of the topology.  StreamFlow waits for this confirmation before returning the status of the topology submission back to the user.  
 
 

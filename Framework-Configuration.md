@@ -67,6 +67,7 @@ resources:
 serializations:
   - typeClass: streamflow.serializer.SampleType
     serializerClass: streamflow.serializer.SampleTypeSerializer
+  - typeClass: streamflow.serializer.AnotherSampleType
 ```
 
 ### Sample framework.json
@@ -162,19 +163,19 @@ version: 1.0.0-SNAPSHOT
 description: Spouts and Bolts implemented for demonstration purposes
 ```
 
-##### `name`
-- **Description:** The name is the globally unique identifier for the framework.  You must ensure that no other frameworks use the same name, otherwise you the two frameworks will collide during framework upload.  To help protect against this, it is common to prefix your framework name with namespace style information (e.g. `streamflow.core.sample.framework`)
+#### `name`
+- **Description:** Globally unique identifier for the framework.  You must ensure that no other frameworks use the same name, otherwise you the two frameworks will collide during framework upload.  To help protect against this, it is common to prefix your framework name with namespace style information (e.g. `streamflow.core.sample.framework`)
 - **Default:** *None*
 
-##### `label`
-- **Description:** The label is the user friendly name that users will see in the UI to identify your framework.
+#### `label`
+- **Description:** User friendly name that users will see in the UI to identify your framework.
 - **Default:** *None*
 
-##### `version`
-- **Description:** The version helps identify the version number of your framework to users.  Although you are free to enter any value for this field, we recommend incrementing your version using Semantic Versioning.
+#### `version`
+- **Description:** Identifies the version number of your framework to users.  Although you are free to enter any value for this field, we recommend incrementing your version using Semantic Versioning.
 - **Default:** *None*
 
-##### `description`
+#### `description`
 - **Description:** Helps users understand the purpose of your framework
 - **Default:** *None*
 
@@ -185,68 +186,137 @@ The `components` section of the configuration is used to register Storm Spouts a
 Let's look at a snippet of the components section from the above example and walk through each property in detail.
 
 ```
-"components": [
-    {
-        "name": "sample-bolt",
-        "label": "Sample Bolt",
-        "type": "storm-bolt",
-        "description": "Sample bolt used for demonstration purposes",
-        "mainClass": "streamflow.bolt.SampleBolt",
-        "properties": [],
-        "inputs": [
-            {
-                "key": "default",
-                "description": "Takes any tuple as input"
-            }
-        ],
-        "outputs": [
-            {
-                "key": "default",
-                "description": "Same as input"
-            }
-        ]
-    }
-]
+components: 
+  - name: sample-bolt
+    label: Sample Bolt
+    type: storm-bolt
+    description: Sample bolt used for demonstration purposes
+    mainClass: streamflow.bolt.SampleBolt
+    properties: [] 
+    inputs: 
+      - key: default
+        description: Takes any tuple as input
+    outputs:
+      - key: default
+        description: Processed activity content
 ```
 
-##### `components.name`
-- **Description:** The name is used to uniquely identify the component within the framework.  The name does not have to be globally unique across different frameworks, just unique within it's own framework.
+#### `components.name`
+- **Description:** Key used to uniquely identify the component within the framework.  The name does not have to be globally unique across different frameworks, only within the same framework.
 - **Default:** *None*
 
-##### `components.label` 
-- **Description:** The label is the user friendly name that users will see in the UI to identify your component.
+#### `components.label` 
+- **Description:** User friendly name that users will see in the UI to identify the component.
 - **Default:** *None*
 
-##### `components.type` 
-- **Description:** The type indicates the classification of the component that is being implemented.  It is used to help StreamFlow properly organize your components by type during the topology creation process.  Currently, the only valid type values are as follows:
-* storm-spout
-* storm-bolt
+#### `components.type` 
+- **Description:** Special value to indicate what type of component is being implemented.  It is used to help organize your components by type in the component palette of the topology builder. Currently, the only valid type values are as follows:
+    - storm-spout
+    - storm-bolt
+    - trident-spout
+    - trident-batch-spout
+    - trident-partitioned-spout
+    - trident-opaque-partitioned-spout
+    - trident-function
+    - trident-filter
+    - trident-aggregator
+    - trident-combiner-aggregator
+    - trident-reducer-aggregator
 
 - **Default:** *None*
 
-##### `components.description`
-- **Description:** 
+#### `components.description`
+- **Description:** Short description to describe the purpose of the component. This value is visible in the framework details page and as a link in the component palette.
 - **Default:** *None*
 
-##### `components.mainClass`
-- **Description:** 
+#### `components.mainClass`
+- **Description:** Fully qualified class name of the component implementation (e.g. streamflow.bolt.SampleBolt)
 - **Default:** *None*
 
-##### `components.properties`
-- **Description:** 
+#### `components.properties`
+- **Description:** Array of configurable properties to associate with the component.  When adding the component to build a topology, these properties will be available for modification and will be injected into the component implementaton.  Properties are a shared concept between Components and Resources and is covered in detail in the [Property Configuration](#property-configuration) section.  The example properties section above is intentionally left blank since properties are discussed in greater detail in the Property Configuration section.
+- **Default:** *Empty Array*
+
+#### `components.inputs`
+- **Description:** Array of objects which define the input settings for the component.  When used for Storm, only one input is allowed as Storm only accepts a single input for each component.
+- **Default:** *Empty Array*
+ 
+#### `components.inputs.key`
+- **Description:** Unique key to identify the input.  This value should map to the Storm streamId for your component implementation.  By default, Storm uses a streamId of "default" for simplicity if none is specified in the implementation.  If you did not configure a custom streamId, it is best to use the default value of "default"
+- **Default:** default
+ 
+#### `components.inputs.description`
+- **Description:** Short description of the purpose of the input.  It is often helpful to indicate any limitations on data types or formats in the description.
 - **Default:** *None*
 
-##### `components.inputs`
-- **Description:** 
-- **Default:** *None*
+#### `components.outputs`
+- **Description:** Array of objects which define the output settings for the component.  You can specify multiple output objects if your implmentation supports this.
+- **Default:** *Empty Array*
 
-##### `components.outputs`
-- **Description:** 
+#### `components.outputs.key`
+- **Description:** Unique key to identify the output.  This value should map to the Storm streamId for your component implementation.  By default, Storm uses a streamId of "default" for simplicity if none is specified in the implementation.  If you did not configure a custom streamId, it is best to use the default value of "default"
+- **Default:** default
+
+#### `components.outputs.description`
+- **Description:** Short description of the purpose of the output.  It is often helpful to indicate any limitations on data types or formats in the description.
 - **Default:** *None*
 
 
 ## Resource Configuration
+The `resources` section is used to register new Resources with StreamFlow.  Resources are used to register frequently used logic such as establishing a database connection.    StreamFlow Resources are implemented as Guice modules which can accept user configurable properties similar StreamFlow Components.  Due to the reuse of the property feature, you will find many similarities between the Resource and Component configuration formats.
 
-## Property Configuration
+Let's look at a snippet of the `resources` section from the above example and walk through each property in detail.
+
+```      
+resources:
+  - name: file-resource
+    label: File Resource
+    description: File Resource for Testing
+    resourceClass: streamflow.resource.FileResource
+    properties: []
+```
+
+#### `resources.name`
+- **Description:** Key used to uniquely identify the resource within the framework.  The name does not have to be globally unique across different frameworks, only within the same framework.
+- **Default:** *None*
+
+#### `resources.label` 
+- **Description:** User friendly name that users will see in the UI to identify the resource.
+- **Default:** *None*
+
+#### `resources.description`
+- **Description:** Short description to describe the purpose of the resource.
+- **Default:** *None*
+
+#### `resources.resourceClass`
+- **Description:** Fully qualified class name of the Guice module class that supports the resource (e.g. streamflow.resource.SampleResource)
+- **Default:** *None*
+
+#### `resources.properties`
+- **Description:** Array of configurable properties to associate with the resource.  Properties are a shared concept between Components and Resources and is covered in detail in the [Property Configuration](#property-configuration) section.  The example properties section above is intentionally left blank since properties are discussed in greater detail in the Property Configuration section.
+- **Default:** *Empty Array*
+
 
 ## Serialization Configuration
+The `serializations` section is used to register classes within your framework that are required for serialiation.  The Storm implementation uses the classes configured in the serialization section to initialize the Kryo implementation used to serialize Tuple data between Spouts and Bolts.  Any top level serialization and serializer classes which would typically be registered in Storm using the `topology.kryo.register` property should be registered in this section.
+
+Let's look at a snippet of the `serializations` section from the above example and walk through each property in detail.
+
+```
+serializations:
+  - typeClass: streamflow.serializer.SampleType
+    serializerClass: streamflow.serializer.SampleTypeSerializer
+  - typeClass: streamflow.serializer.AnotherSampleType
+
+```
+
+#### `serializations.typeClass`
+- **Description:** The fully qualified class name of a class to register with Kryo.
+- **Default:** *None*
+
+#### `serializations.serializerClass` 
+- **Description:** A map from the name of a class to register to an implementation of `com.esotericsoftware.kryo.Serializer`
+- **Default:** *None*
+
+
+## Property Configuration
