@@ -386,16 +386,16 @@ Let's start with a table outlining each of the property types and we will follow
 | **e-mail** or **email** | HTML5 text box w/ email validation | Input text box that validates user input | *None* |
 | **url** | HTML5 text box w/ URL validation | Input text box that validates user input | *None* |
 | **password** | password text box | Standard password input text box | *None* |
-| **number** | HTML5 numeric integer spinner | Numeric spinner with customization options | TODO |
-| **float** | HTML5 floating point spinner | Numeric spinner with fractional intervals | TODO |
+| **number** | HTML5 numeric integer spinner | Numeric spinner with customization options | minNumber, maxNumber, step |
+| **float** | HTML5 floating point spinner | Numeric spinner with fractional intervals | minNumber, maxNumber, step |
 | **boolean** | check box | Standard input text box | *None* |
 | **textarea** | text area | Standard multi-line text area input | *None* |
-| **select** | select box | Standard select with custom values | TODO |
+| **select** | select box | Standard select with custom values | listItems |
 | **file** | custom file uploader | Custom built file upload input with metadata feedback | *None* |
-| **date** | HTML5 date input | HTML5 date input which simplifies date entry | TODO |
-| **time** | HTML5 time input | HTML5 time input which simplifies time entry | TODO |
-| **serialization** | select box | Select box populated with list of registered serializations | TODO |
-| **resource** | select box | Select box populated with resource entries for the specified resource | TODO |
+| **date** | HTML5 date input | HTML5 date input which simplifies date entry | mm, dd, yy |
+| **time** | HTML5 time input | HTML5 time input which simplifies time entry | minuteStep |
+| **serialization** | select box | Select box populated with list of registered serializations | None |
+| **resource** | select box | Select box populated with resource entries for the specified resource | resourceFramework, resourceName |
 
 The following code shows an example configuration for each of the above input types.  Please use this as a reference when specifying the property type.
 
