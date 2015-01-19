@@ -3,7 +3,7 @@ The StreamFlow delegation architecture makes integrating your existing Spouts an
 
 ## Google Guice Support
 
-The first optional library is [Google Guice](), a dependency injection framework, which StreamFlow uses internally for injection of component properties.  As you will see in the examples, the Guice `@Inject` annotation allow you to inject the user provided component properties into your Spouts and Bolts.  To include support for Guice in your framework project, add the following dependency to your `pom.xml`.
+The first optional dependency is [Google Guice](), a dependency injection framework, which StreamFlow uses internally for injection of component properties.  As you will see in the examples, the Guice `@Inject` annotation allow you to inject the user provided component properties into your Spouts and Bolts.  To include support for Guice in your framework project, add the following dependency to your `pom.xml`.
 
 ```XML
 <dependency>
@@ -19,9 +19,18 @@ Once the above dependency is added to the `pom.xml`, the `@Inject` annotations i
 > **Note:** The Guice dependency injection is optional as all StreamFlow properties are also added to the `Map config` object passed to the `prepare()` and `initialize()` methods
 
 
-This section will walk through a component implementation using a sample framework.yml and the associated component source code as reference 
+## SLF4J Support
 
-##### Sample framework.yml
+The second optional dependency is the SLF4J logging framework which StreamFlow utilizes for capturing log output data.  To alleviate the need to configure and manage your log files manually, StreamFlow can inject a preconfigured  `org.slf4j.Logger` object for your convenience.  The Logger is configured to output the log data using the settings specified in the `Logger` section of the `streamflow.yml` application configuration file.  Using this configuration, StreamFlow will output the log data from your components to the directory specified by the `logger.baseDir` property using the pattern specified by the `logger.formatPattern` property.  In the sample component implementation provided in the following sections, you will see sample code to inject the `Logger` and capture some text using the logging instance.
+
+> **Important:** While optional, the primary benefit of using the StreamFlow provided logger is that all log data collected by the logger is visible in the StreamFlow UI by selecting your topology in the topology builder and clicking the "View Log" button.
+
+
+## Sample Framework Configuration and Implementation
+
+This section will walk through a component implementation using a sample framework.yml and the associated component source code as reference.
+
+#### Sample framework.yml
 
 ```YAML
 name: sample-framework
@@ -50,7 +59,7 @@ components:
             description: Processed activity content
 ```
 
-##### Sample Storm Bolt implementation
+#### Sample Storm Bolt implementation
 
 ```Java
 
