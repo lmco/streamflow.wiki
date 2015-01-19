@@ -49,93 +49,159 @@ To include support for SLF4J in your framework project, add the following depend
 
 ## Sample Component Implementation
 
-This section will walk through a sample component implementation using a mock framework.yml and the associated component source code as reference.
+This section will walk through a sample component implementation using a mock framework.yml and the associated component source code as reference.  The example below is taken from the Twitter Framework included in the StreamFlow project.  Some methods have been removed for the sake of brevity, however, the full source code is available if you would like to examine things in greater detail.
 
 #### Sample framework.yml
 
 ```YAML
-name: sample-framework
-label: Sample Framework
-version: 1.0.0-SNAPSHOT
-components:
-    - name: content-processor-bolt
-      label: Content Processor Bolt
-      type: storm-bolt
-      description: Processes content for input tuple
-      mainClass: streamflow.processing.bolt.ContentProcessorBolt
-      properties:
-          - name: processing-url
-            label: Processing URL
-            description: URL of the target Wisdom processing service
-            defaultValue: http://162.16.137.201:8080/processing/ws/
-          - name: processing-pipeline
-            label: Processing Pipeline
-            description: Pipeline to use for processing the data
-            defaultValue: default
-      inputs:
-          - key: default
-            description: Unprocessed activity content
-      outputs:
-          - key: default
-            description: Processed activity content
+name: twitter-framework
+label: Twitter Framework
+version: ${project.version}
+description: Spouts and Bolts supporting Twitter functionality
+
+components: 
+  - name: twitter-sample-spout
+    label: Twitter Sample Spout
+    type: storm-spout
+    description: Utilizes Twitter Streaming API to stream of 1% Twitter data for analysis. Twitter OAuth credentials for you application are required for use.
+    mainClass: streamflow.spout.twitter.TwitterSampleSpout
+    icon: icons/twitter.png
+    properties: 
+      - name: oauth-consumer-key
+        label: OAuth Consumer Key
+        type: text
+        description: Twitter OAuth Consumer Key
+        defaultValue: 
+        required: true
+      - name: oauth-consumer-secret
+        label: OAuth Consumer Secret
+        type: text
+        description: Twitter OAuth Consumer Secret
+        defaultValue: 
+        required: true
+      - name: oauth-access-token
+        label: OAuth Access Token
+        type: text
+        description: Twitter OAuth Access Token
+        defaultValue: 
+        required: true
+      - name: oauth-access-token-secret
+        label: OAuth Access Token Secret
+        type: text
+        description: Twitter OAuth Access Token Secret
+        defaultValue: 
+        required: true
+    outputs: 
+      - key: default
+        description: Twitter Status
+        
+serializations: 
+  - typeClass: twitter4j.Status
 ```
 
-#### Sample Storm Bolt implementation
+#### Sample Storm Spout implementation
 
 ```Java
 
-1.  import javax.inject.Inject;
-2.  import javax.inject.Named;
-3. 
-4.  public class ContentProcessorBolt extends BaseRichBolt {
-5.   
-6.     // Proxy Host and Port are injected automatically if available
-7.     private String proxyHost;
-8.     private int proxyPort;
-9. 
-10.    // Values entered here will be used as default if specified
-11.    private String processingUrl = "http://localhost:8080/";
-12.    private String processingPipeline;
-13.
-14.    @Inject
-15.    public void setProxyHost(@Named("http.proxy.host") String proxyHost) {
-16.        this.proxyHost = proxyHost;
-17.    }
-18.    
-19.    @Inject
-20.    public void setProxyPort(@Named("http.proxy.port") int proxyPort) {
-21.        this.proxyPort = proxyPort;
-22.    }
-23.    
-24.    @Inject
-25.    public void setProcessingUrl(@Named("processing-url") String processingUrl) {
-26.        this.processingUrl = processingUrl;
-27.    }
-28.
-29.    @Inject
-30.    public void setProcessingPipeline(@Named("processing-pipeline") String processingPipeline) {
-31.        this.processingPipeline = processingPipeline;
-32.    }
-33.
-34.    @Override
-35.    public void prepare(Map config, TopologyContext context, OutputCollector collector) {
-36.        // IMPLEMENTATION OF PREPARE() GOES HERE...
-37.    }
-38.
-39.    @Override
-40.    public void execute(Tuple tuple) {
-41.        // IMPLEMENTATION OF EXECUTE() GOES HERE...
-42.    }
-43.    
-44.    @Override
-45.    public void declareOutputFields(OutputFieldsDeclarer declarer) {
-46.        // IMPLEMENTATION OF DECLAREOUTPUTFIELDS() GOES HERE...
-47.    }
-48. }
+1.  public class TwitterSampleSpout extends BaseRichSpout {
+2.
+3.     private SpoutOutputCollector collector;
+4.
+5.     private Logger logger;
+6.
+7.     private String consumerKey;
+8.     private String consumerSecret;
+9.     private String accessToken;
+10.    private String accessTokenSecret;
+11.
+12.    private final LinkedBlockingQueue<Status> queue = new LinkedBlockingQueue<Status>(100000);
+13.    private TwitterStream twitterStream;
+14.
+15.
+16.    @Inject
+17.    public void setConsumerKey(@Named("oauth-consumer-key") String consumerKey) {
+18.       this.consumerKey = consumerKey;
+19.    }
+20.
+21.    @Inject
+22.    public void setConsumerSecret(@Named("oauth-consumer-secret") String consumerSecret) {
+23.       this.consumerSecret = consumerSecret;
+24.    }
+25.
+26.    @Inject
+27.    public void setAccessToken(@Named("oauth-access-token") String accessToken) {
+28.       this.accessToken = accessToken;
+29.    }
+30.
+31.    @Inject
+32.    public void setAccessTokenSecret(@Named("oauth-access-token-secret") String accessTokenSecret) {
+33.       this.accessTokenSecret = accessTokenSecret;
+34.    }
+35.
+36.    @Inject
+37.    public void setLogger(Logger logger){
+38.       this.logger = logger;
+39.    }
+40.
+41.    @Override
+42.    public void open(Map config, TopologyContext context, SpoutOutputCollector collector) {
+43.       this.collector = collector;
+44.
+45.       logger.info("Twitter Sampler Started: Consumer Key = " + consumerKey
+46.          + ", Consumer Secret = " + consumerSecret + ", Access Token = " + accessToken
+47.          + ", Access Token Secret = " + accessTokenSecret);
+48.
+49.       // Build the twitter config to authenticate the requests
+50.       ConfigurationBuilder twitterConfig = new ConfigurationBuilder()
+51.          .setOAuthConsumerKey(consumerKey)
+52.          .setOAuthConsumerSecret(consumerSecret)
+53.          .setOAuthAccessToken(accessToken)
+54.          .setOAuthAccessTokenSecret(accessTokenSecret)
+55.
+56.       // Status listener which handle the status events and add them to the queue
+57.       StatusListener listener = new StatusListener() {
+58.          @Override
+59.          public void onStatus(Status status) {
+60.             queue.offer(status);
+61.          }
+62.
+63.             // ADDITIONAL METHODS OMITTED FOR SIMPLICITY
+64.       };
+65.
+66.       TwitterStreamFactory twitterFactory = new TwitterStreamFactory(twitterConfig.build());
+67.       twitterStream = twitterFactory.getInstance();
+68.       twitterStream.addListener(listener);
+69.       twitterStream.sample();
+70.    }
+71.
+72.    @Override
+73.    public void nextTuple() {
+74.       Status status = queue.poll();
+75.
+76.       if (status == null) {
+77.          Utils.sleep(50);
+78.       } else {
+79.          // Emit the twitter status as a JSON String
+80.          collector.emit(new Values(status));
+81.       }
+82.    }
+83.
+84.    @Override
+85.    public void close() {
+86.       twitterStream.shutdown();
+87.    }
+88.
+89.    @Override
+90.    public void declareOutputFields(OutputFieldsDeclarer declarer) {
+91.       declarer.declare(new Fields("tweet"));
+92.    }
+93. }
 
 ```
 
-In the above example, the `framework.yml` configuration defines two properties: "processing-url" and "processing-pipeline" for the component.  These properties were added to the 
+The purpose of the Twitter Sample Spout is to consume a steady stream of Twitter data using the Twitter streaming API.  The code takes advantage of the [Twitter4J]() open source library which simplifies the communication with Twitter's web services.  In order to use the Twitter Sample Spout or any of the Twitter services in general, it requires registration on the [Twitter Application Management](https://apps.twitter.com/) website which provides the necessary OAuth credentials.
+
+In the above example, the `framework.yml` configuration defines four properties which are necessary for authentication with Twitter: "processing-url" and "processing-pipeline" for the component.  These properties were added to the 
 config as they were determined to be values that could be changed at runtime.  
 Typically properties are added to allow users to make modifications to the 
 behavior of the Spout or Bolt without needing to change internal constants and 
