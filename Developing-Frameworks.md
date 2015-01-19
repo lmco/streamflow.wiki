@@ -23,8 +23,5 @@ See [Resource Implementation](Resource-Implementation) to learn how to build Res
 ## Serialization Implementation
 See [Serialization-Implementation](Serialization-Implementation) to learn how to register your Kryo serializations so they can be loaded by Storm at runtime.
 
-## Framework Logging
-See [Framework Logging](Framework-Logging) to learn how to configure and use the StreamFlow SLF4J logger in your Spouts and Bolts.
-
 ## Framework Metrics
 See [Framework Metrics](Framework-Metrics) to learn how to report and view metrics using Yammer metrics in your Spouts and Bolts.
