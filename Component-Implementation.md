@@ -245,4 +245,4 @@ logger.error("This is an error message used to report major errors");
 
 ## Final Notes
 
-This example demonstrates how values from the dynamically built jobs in the StreamFlow UI can be provided to the Spouts and Bolts during runtime.  This feature is critical in allowing topologies to be built dynamically in the StreamFlow UI while allowing component configuration to be dynamically changed without the need for code recompilation.
+This example demonstrates how values from the dynamically built jobs in the StreamFlow UI can be provided to the Spouts and Bolts during runtime.  This feature is critical in allowing topologies to be built dynamically in the StreamFlow UI while allowing component configuration to be dynamically changed without the need for code recompilation.  It is important to recognize that if you do not require property injection or logging that your native Spout or Bolt can be utilized in StreamFlow simply by added a `framework.yml` configuration with an entry for your component in the `components` section.
