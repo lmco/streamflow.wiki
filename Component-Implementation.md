@@ -54,47 +54,47 @@ This section will walk through a sample component implementation using a mock fr
 #### Sample framework.yml
 
 ```YAML
-name: twitter-framework
-label: Twitter Framework
-version: ${project.version}
-description: Spouts and Bolts supporting Twitter functionality
+  name: twitter-framework
+  label: Twitter Framework
+  version: ${project.version}
+  description: Spouts and Bolts supporting Twitter functionality
 
-components: 
-  - name: twitter-sample-spout
-    label: Twitter Sample Spout
-    type: storm-spout
-    description: Utilizes Twitter Streaming API to stream of 1% Twitter data for analysis. Twitter OAuth credentials for you application are required for use.
-    mainClass: streamflow.spout.twitter.TwitterSampleSpout
-    icon: icons/twitter.png
-    properties: 
-      - name: oauth-consumer-key
-        label: OAuth Consumer Key
-        type: text
-        description: Twitter OAuth Consumer Key
-        defaultValue: 
-        required: true
-      - name: oauth-consumer-secret
-        label: OAuth Consumer Secret
-        type: text
-        description: Twitter OAuth Consumer Secret
-        defaultValue: 
-        required: true
-      - name: oauth-access-token
-        label: OAuth Access Token
-        type: text
-        description: Twitter OAuth Access Token
-        defaultValue: 
-        required: true
-      - name: oauth-access-token-secret
-        label: OAuth Access Token Secret
-        type: text
-        description: Twitter OAuth Access Token Secret
-        defaultValue: 
-        required: true
-    outputs: 
-      - key: default
-        description: Twitter Status
-        
+  components: 
+    - name: twitter-sample-spout
+      label: Twitter Sample Spout
+      type: storm-spout
+      description: Utilizes Twitter Streaming API to stream of 1% Twitter data for analysis. Twitter OAuth credentials for you application are required for use.
+      mainClass: streamflow.spout.twitter.TwitterSampleSpout
+      icon: icons/twitter.png
+      properties: 
+        - name: oauth-consumer-key
+          label: OAuth Consumer Key
+          type: text
+          description: Twitter OAuth Consumer Key
+          defaultValue: 
+          required: true
+        - name: oauth-consumer-secret
+          label: OAuth Consumer Secret
+          type: text
+          description: Twitter OAuth Consumer Secret
+          defaultValue: 
+          required: true
+        - name: oauth-access-token
+          label: OAuth Access Token
+          type: text  
+          description: Twitter OAuth Access Token
+          defaultValue: 
+          required: true
+        - name: oauth-access-token-secret
+          label: OAuth Access Token Secret
+          type: text
+          description: Twitter OAuth Access Token Secret
+          defaultValue: 
+          required: true
+      outputs: 
+        - key: default
+          description: Twitter Status
+          
 serializations: 
   - typeClass: twitter4j.Status
 ```
@@ -201,33 +201,28 @@ serializations:
 
 The purpose of the Twitter Sample Spout is to consume a steady stream of Twitter data using the Twitter streaming API.  The code takes advantage of the [Twitter4J]() open source library which simplifies the communication with Twitter's web services.  In order to use the Twitter Sample Spout or any of the Twitter services in general, it requires registration on the [Twitter Application Management](https://apps.twitter.com/) website which provides the necessary OAuth credentials.
 
-In the above example, the `framework.yml` configuration defines four properties which are necessary for authentication with Twitter: "processing-url" and "processing-pipeline" for the component.  These properties were added to the 
-config as they were determined to be values that could be changed at runtime.  
-Typically properties are added to allow users to make modifications to the 
-behavior of the Spout or Bolt without needing to change internal constants and 
-recompile the code.  Line 11 of the sample framework.json file 
-references a mainClass for the implementation of the Bolt.  The class above 
-shows the concrete implementation of one of the Storm Bolt base classes along 
-with the injected properties. 
+## Component Property Access
 
-Lines 25 and 30 of the sample Bolt implementation shows the use of the @Named 
-annotation to inject the values of the "processing-url" and 
-"processing-pipeline" properties during runtime.  When a topology using this 
-Bolt is deployed, the instance variables will be populated with the current 
-values after the constructor is called, but before any calls the inherited Bolt 
-methods (e.g. prepare(), execute()).
+In the above example, the `framework.yml` configuration defines four properties for the Twitter Sample Spout which are necessary for authentication with Twitter: `oauth-consumer-key`, `oauth-consumer-secret`, `oauth-access-token`, `oauth-access-token-secret`.  The Twitter Sample Spout exposes these properties to allow the Spout to be generic and allow any user to provide their own credentials in their topology.  Typically properties are added to allow users to make modifications to the behavior of the Spout or Bolt without needing to change internal constants or recompile the code.  
 
-Lines 15 and 20 demonstrate the use of two special @Named injected properties: 
-"http.proxy.host" and "http.proxy.port".  As the names imply, these properties 
-are populated with the configured HTTP proxy host and port values during runtime
-if specified in the Storm environment.  If no proxy is configured in the 
-environment, the proxyHost and proxyPort will have a value null and -1 
-respectively.  The proxy host and proxy port were added as special properties as
-they were used frequently by many different plugins and is centrally configured 
-in the jetstream.yml configuration file.
+The `framework.yml` example references a `mainClass` of `streamflow.spout.twitter.TwitterSampleSpout` for the Twitter Sample Spout.  This means that the Spout implementation for the Twitter Sample Spout must be located in the `streamflow.spout.twitter` package and have a class name of `streamflow.spout.twitter.TwitterSampleSpout`.  
 
-This example demonstrates how values from the dynamically built jobs in the 
-JetStream UI can be provided to the Spouts and Bolts during runtime.  This feature
-is critical in allowing topologies to be built dynamically in the JetStream UI 
-while allowing configurations to be modified and redeployed to the cluster 
-without modifying the original Spout or Bolt code.
+> *Note:* If you experience any `Class Not Found` exceptions, please check to make sure your `mainClass` property is valid and points to the right component.
+
+On line 1 of the TwitterSampleSpout you will find that the Spout extends `BaseRichSpout`.  As mentioned before, StreamFlow does not require you to extend any custom StreamFlow classes.  Your code can be written and tested using standard Storm classes and when you are ready, you can transition things over to StreamFlow.  The custom StreamFlow topology builder and delegate model make this possible as all component logic is dynamically loaded at runtime using a specialized class loader.
+
+Lines 7 through 10 of the TwitterSampleSpout show the instance variables that line up with the four oauth properties specified in the configuration.  In order to initialize these variables, you must either `@Inject` the values using setter/field annotations or using the `config` map in the `open()` method on line 42.  Due to the runtime checking of the injected values and automatic conversion of String values primitive values, the injection method is preferred. 
+
+Lines 16 through 34 of the Twitter Sample Spout implementation shows the use of the @Named annotation to inject the values of the properties.  When a topology is deployed using the Twitter Sample Spout, the instance variables will be populated with the values provided in the topology creation.  For each property in the component configuration, StreamFlow adds an `@Named` value which uses the property `name` as the key.  Line 17 shows the injection of the `oauth-consumer-key` using the `@Named` annotation method.
+
+If you would prefer to not use injection, the config map provides a nice alternative.  Each of the component properties are added to the config map when the component is deployed on the server.  The key in the config map matches up with the property `name` from the `framework.yml` configuration file for easy access.  The example below shows an example of how to use this feature in the `open()` or `prepare()` method of your implmentations.
+
+```Java
+String consumerSecret = config.get("oauth-consumer-secret");
+``` 
+
+## Component Logging
+
+
+
+This example demonstrates how values from the dynamically built jobs in the StreamFlow UI can be provided to the Spouts and Bolts during runtime.  This feature is critical in allowing topologies to be built dynamically in the StreamFlow UI while allowing component configuration to be dynamically changed without the need for code recompilation.
