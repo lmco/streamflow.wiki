@@ -223,6 +223,26 @@ String consumerSecret = config.get("oauth-consumer-secret");
 
 ## Component Logging
 
+If you enable support for SLF4J logging, it will greatly improve your ability to monitor your topologies while on the go.  StreamFlow makes integration with the logging framework simple and painless.  To add the StreamFlow configured logger to your component implementation, simply add the following code as shown in lines 36 through 39:
 
+```Java
+private org.slf4j.Logger logger;
+
+@Inject
+public void setLogger(Logger logger){
+    this.logger = logger;
+}
+```
+
+Once this code is added to your Spout or Bolt implementation, you are free to use the logger to write log data to the StreamFlow monitored logs.  Lines 45 through 47 provide an example of how to use the logger inside your code to report on important events.  The snippet of code below shows some additional uses of the logger:
+
+```Java
+logger.debug("This is a debug messageused for diagnostic info");
+logger.warn("This is a warning message used to report non-critical errors");
+logger.info("This is an info message used to report generic information");
+logger.error("This is an error message used to report major errors");
+```
+
+## Final Notes
 
 This example demonstrates how values from the dynamically built jobs in the StreamFlow UI can be provided to the Spouts and Bolts during runtime.  This feature is critical in allowing topologies to be built dynamically in the StreamFlow UI while allowing component configuration to be dynamically changed without the need for code recompilation.
