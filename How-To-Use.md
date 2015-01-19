@@ -1,5 +1,6 @@
 Note: We will be updating this section of the document shortly. Please mind the dust while we finish adding the remainder of the documentation.
 
+
 ## Overview
 When the StreamFlow application is started, an embedded Jetty server is initialized utilizing the `server.port` property in the `streamflow.yml` configuration.  To load the StreamFlow UI, browse to `http://{SERVER_HOST}:{SERVER_PORT}` from any current web browser.
 
@@ -9,15 +10,23 @@ If the StreamFlow server was started successfully, you should see the StreamFlow
 
 
 ## Dashboard
-The [Dashboard](Dashboard) tool can be loaded at any time by clicking on the "Dashboard" link in the main toolbar of the StreamFlow web application.  The [Dashboard](Dashboard) is also loaded as the default interface when first logging into StreamFlow.
+The [Dashboard](Dashboard) interface is used to provide a quick view of topologies in the cluster that are running or have been recently terminated.  It also provides a quick view of all registered Storm clusters so you can easily view their status without needing to login to the native Storm UI.
 
 For detailed usage of the Dashboard tool, please see follow this [link](Dashboard)
 
-
 ## Topologies
+The [Topologies](Topologies) interface is used to build and manage your topologies.  It provides a graphical user interface to author new topologies, as well as view status, logs, and metrics for your topologies.
+
+For detailed usage of the Topologies tool, please see follow this [link](Topologies)
 
 ## Frameworks
+The [Frameworks](Frameworks) interface is used to manage all the frameworks for your instance.  Framework JARs can be uploaded which are used as the basis for authoring new topologies.
+
+For detailed usage of the Frameworks tool, please see follow this [link](Frameworks)
 
 ## Resources
+The [Resources](Resources) interface is used to create new resources which can be used in your topologies.  Resources are used to register commonly used logic and settings and can be loaded by supported components.
+
+For detailed usage of the Resources tool, please see follow this [link](Resources)
 
 ## Accounts
