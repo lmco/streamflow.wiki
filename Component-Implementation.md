@@ -1,15 +1,17 @@
 The StreamFlow delegation architecture makes integrating your existing Spouts and Bolts easy.  The delegation architecture allows you to develop your Spouts and Bolts using the same native Storm libraries you already use making the transition of your current Storm components over to StreamFlow a relatively simple process.  Although StreamFlow does not require you to import a StreamFlow specific API, there are a few simple libraries that can enhance your experience working with StreamFlow.  
 
 
-## Google Guice Support
+## Guice Support
 
-The first optional dependency is [Google Guice](), a dependency injection framework, which StreamFlow uses internally for injection of component properties.  As you will see in the examples, the Guice `@Inject` annotation allow you to inject the user provided component properties into your Spouts and Bolts.  To include support for Guice in your framework project, add the following dependency to your `pom.xml`.
+The first optional dependency is [Google Guice](), a dependency injection framework, which StreamFlow uses internally for injection of component properties.  As you will see in the examples, the Guice `@Inject` annotation allow you to inject the user provided component properties into your Spouts and Bolts.  
+
+To include support for Guice in your framework project, add the following dependency to your `pom.xml`.
 
 ```XML
 <dependency>
     <groupId>com.google.inject</groupId>
     <artifactId>guice</artifactId>
-    <version></version>
+    <version>3.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -25,6 +27,25 @@ The second optional dependency is the SLF4J logging framework which StreamFlow u
 
 > **Important:** While optional, the primary benefit of using the StreamFlow provided logger is that all log data collected by the logger is visible in the StreamFlow UI by selecting your topology in the topology builder and clicking the "View Log" button.
 
+To include support for SLF4J in your framework project, add the following dependencies to your `pom.xml`.
+
+```XML
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-api</artifactId>
+    <version>1.7.7</version>
+</dependency>
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+    <version>1.7.7</version>
+</dependency>
+<dependency>
+    <groupId>log4j</groupId>
+    <artifactId>log4j</artifactId>
+    <version>1.2.17</version>
+</dependency>
+```
 
 ## Sample Component Implementation
 
