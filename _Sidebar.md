@@ -31,7 +31,6 @@
   * [Component Implementation](Component-Implementation)
   * [Resource Implementation](Resource-Implementation)
   * [Serialization Implementation](Serialization-Implementation)
-  * [Framework Logging](Framework-Logging)
   * [Framework Metrics](Framework-Metrics)
 * [Datastores](Datastores)
   * [JDBC Datastore](Datastores#jdbc-datastore-default)
