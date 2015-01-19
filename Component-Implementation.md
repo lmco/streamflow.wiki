@@ -26,9 +26,9 @@ The second optional dependency is the SLF4J logging framework which StreamFlow u
 > **Important:** While optional, the primary benefit of using the StreamFlow provided logger is that all log data collected by the logger is visible in the StreamFlow UI by selecting your topology in the topology builder and clicking the "View Log" button.
 
 
-## Sample Framework Configuration and Implementation
+## Sample Component Implementation
 
-This section will walk through a component implementation using a sample framework.yml and the associated component source code as reference.
+This section will walk through a sample component implementation using a mock framework.yml and the associated component source code as reference.
 
 #### Sample framework.yml
 
@@ -114,8 +114,7 @@ components:
 
 ```
 
-In the above example, the `framework.yml` file defines two properties: 
-"processing-url" and "processing-pipeline".  These properties were added to the 
+In the above example, the `framework.yml` configuration defines two properties: "processing-url" and "processing-pipeline" for the component.  These properties were added to the 
 config as they were determined to be values that could be changed at runtime.  
 Typically properties are added to allow users to make modifications to the 
 behavior of the Spout or Bolt without needing to change internal constants and 
